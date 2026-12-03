@@ -20,5 +20,6 @@ One file per decision, numbered in order. Never delete; supersede instead.
 | [0014](0014-multi-tenancy-and-keys.md) | Owners, scoped keys, encrypted secrets | Accepted |
 | [0015](0015-admin-cli.md) | Admin via `omyctl` CLI | Accepted |
 | [0016](0016-project-name-omy.md) | Project name: Omy (module, binary, CLI names) | Accepted |
+| [0017](0017-xml-for-s3-api.md) | XML for the S3 API | Accepted |
 
 Template: [template.md](template.md)

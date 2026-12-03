@@ -2,6 +2,7 @@
 Newest first. One line per notable change, with the reason when it is not obvious.
 
 ## 2026-12-03
+- **Phase 0 complete.** ADR 0017: XML for the S3 API. Phase 1 started.
 - Supported-operations list reviewed: added CopyObject (Phase 3), split Range/conditional GET into Phase 3, added common error codes incl. NotImplemented for unlisted operations.
 - Recorded the owner's reason for building from scratch: learning Go through a real project (ADR 0001, 0010, overview).
 - Project named **Omy** ([0016](decisions/0016-project-name-omy.md)): module `github.com/Harry9321/Omy`, binary `omy`, CLI `omyctl`; renamed from `s3store`/`s3ctl`. Git repo initialised.

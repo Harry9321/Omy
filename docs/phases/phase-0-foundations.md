@@ -1,5 +1,5 @@
 # Phase 0: Foundations
-**Status:** in progress (started 2026-11-28)
+**Status:** done (2026-11-28 to 2026-12-03)
 
 ## Goal
 Have a repo, tooling and written scope so Phase 1 can start without open questions.
@@ -21,7 +21,10 @@ Any real S3 behavior (Phase 1).
 [0001](../decisions/0001-build-from-scratch.md) to [0015](../decisions/0015-admin-cli.md)
 
 ## Outcome
-_To fill when done._
+Repo, docs and 17 decisions in place. Go 1.27.4 toolchain, YAML config loader, `/healthz` server, lint, tests and GitHub Actions CI (green). aws-cli and boto3 installed for compatibility testing. Supported-operations list fixed.
 
 ## Lessons learned
-_To fill when done._
+- Comparing the old Python plan with the Go docs early found real gaps (durability rule, tenancy, small objects) and a scope change (full replication before partitioning) before any code existed.
+- Linters (`errcheck`) catch ignored errors; handle or explicitly discard them.
+- Check file names and paths: `setting.json` was silently ignored by VS Code.
+- Recording the real reason for a decision (learning Go) changes how we build: standard library first, core logic by hand.

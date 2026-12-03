@@ -2,7 +2,7 @@
 
 An S3-compatible object storage server, built from scratch in Go.
 
-**Status:** Phase 0 (foundations). Skeleton server runs (`make run`, then `curl localhost:8000/healthz`); no S3 behavior yet.
+**Status:** Phase 0 done; Phase 1 (single-node core) starting. Skeleton server runs (`make run`, then `curl localhost:8000/healthz`); no S3 behavior yet.
 
 ## Start here
 All project knowledge lives in [docs/](docs/README.md). If you are returning after a long break, read in this order:
