@@ -47,7 +47,7 @@ func Open(path string) (*Store, error) {
 	}
 	db.SetMaxOpenConns(1) // one writer; avoids "database is locked"
 	if _, err := db.Exec(schema); err != nil {
-		db.Close()
+		_ = db.Close()
 		return nil, fmt.Errorf("create schema: %w", err)
 	}
 	return &Store{db}, nil
@@ -85,7 +85,7 @@ func (s *Store) ListBuckets(ownerID string) ([]Bucket, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func() { _ = rows.Close() }()
 	var out []Bucket
 	for rows.Next() {
 		var b Bucket
@@ -107,7 +107,7 @@ func (s *Store) DeleteBucket(name string) error {
 	if err != nil {
 		return err
 	}
-	defer tx.Rollback() //nolint:errcheck // no-op after Commit
+	defer func() { _ = tx.Rollback() }() // no-op after Commit
 	var exists, objects int
 	if err := tx.QueryRow(`SELECT count(*) FROM buckets WHERE name=?`, name).Scan(&exists); err != nil {
 		return err
