@@ -7,7 +7,7 @@ import "net/http"
 func NewHandler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
-		w.Write([]byte("ok\n"))
+		_, _ = w.Write([]byte("ok\n")) // nothing useful to do if the client went away
 	})
 	return mux
 }
