@@ -1,0 +1,6 @@
+GO ?= go
+.PHONY: build test vet run
+build: ; $(GO) build -o bin/omy ./cmd/omy
+test:  ; $(GO) test ./...
+vet:   ; $(GO) vet ./...
+run:   ; $(GO) run ./cmd/omy -config configs/example.yaml

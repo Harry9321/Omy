@@ -1,0 +1,27 @@
+# Glossary
+
+- **Object store / S3:** storage addressed by bucket + key, accessed over HTTP with the S3 API.
+- **ETag:** an object's checksum identifier, normally MD5 for single-part uploads.
+- **SigV4:** AWS Signature Version 4, the request-signing scheme S3 clients use.
+- **Multipart upload:** large objects uploaded as parts, then assembled.
+- **Scrubbing:** background verification of stored data against checksums to find corruption.
+- **Rebalancing:** moving data between nodes to even out load or restore the right number of copies. Triggered by adding/removing nodes, failures, or uneven fill.
+- **Re-replication / repair / healing / backfill:** recreating missing copies after a failure.
+- **Consistent hashing:** hashing keys onto a ring where nodes own ranges, so adding a node moves only about 1/N of the data. Naive `hash(key) % N` reshuffles almost everything.
+- **Virtual nodes (vnodes):** each physical node owns many small ranges so load spreads evenly and moves in small pieces.
+- **Partition / placement group:** a fixed bucket of keys; partitions are assigned to nodes, and rebalancing moves whole partitions (Ceph and Garage work this way).
+- **Cluster map:** versioned record of which node owns which partitions.
+- **Quorum:** number of copies that must confirm before a write is acknowledged.
+- **Erasure coding (Reed-Solomon):** splitting data into data + parity shards to survive losses with less overhead than full copies.
+- **Raft:** consensus protocol for keeping the cluster map consistent across nodes.
+- **fsync:** forces file data to physical disk, so a crash cannot lose it.
+- **ADR:** architecture decision record, one file per decision in `decisions/`.
+- **Iron rule (visibility implies durability):** an object is visible only after its bytes are fsynced on at least 2 of 3 nodes ([0012](decisions/0012-durability-iron-rule.md)).
+- **Identity:** deterministic string for a stored blob (`put|owner|bucket|key`, `part|upload|n`); hashed to the on-disk name so retries are idempotent.
+- **Side channel:** internal node-to-node HTTP used to move large object bytes outside the Raft log.
+- **Backfill:** fetching a missing blob from a peer on read or after a rebuild.
+- **State machine (FSM):** deterministic code that applies each committed Raft op to local SQLite.
+- **Snapshot:** a consistent point-in-time export of the DB used to bring a new or lagging node up to date.
+- **Owner / scope:** the tenant that owns buckets and keys; scopes (`r`, `w`, `admin`) limit what a key may do ([0014](decisions/0014-multi-tenancy-and-keys.md)).
+- **Orphan blob:** a file on disk referenced by no metadata row, typically after a crash; removed by GC.
+- **Inline (small) object:** an object up to 256 KiB stored in the SQLite row instead of a file ([0013](decisions/0013-small-objects-inline-in-sqlite.md)).

@@ -1,0 +1,5 @@
+# Example single-node configuration. All fields are optional (defaults shown).
+api_listen: "0.0.0.0:8000"
+data_dir: "./data"
+region: "us-east-1"
+small_file_max: 262144   # bytes; objects up to this size are stored in SQLite
