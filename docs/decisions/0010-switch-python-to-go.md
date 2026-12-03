@@ -14,7 +14,7 @@ The project was first planned in Python 3.12 (asyncio, aiohttp, `aioraft`); see 
 Go. The Python plan is archived, not deleted. We keep its design ideas where they are better than the earlier Go docs (see Consequences).
 
 ## Why
-Inferred from the two plans: removes the biggest Python risk (immature Raft library), simpler deployment, better streaming and concurrency. **Owner: confirm or correct this reasoning.**
+The owner has just learned Go and wants hands-on practice in it ([0001](0001-build-from-scratch.md)); the project is also a better fit for Go technically: removes the biggest Python risk (immature Raft library), simpler deployment, better streaming and concurrency.
 
 ## Consequences
 Ideas carried over from the Python plan, each with its own ADR:

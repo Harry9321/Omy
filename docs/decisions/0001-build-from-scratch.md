@@ -18,16 +18,16 @@ We need S3-compatible storage hosted inside our own network. Mature self-hosted 
 Build our own (option 6).
 
 ## Why
-The project owner decided to build it from scratch. **The specific reason was not stated when this was recorded.** Owner: please fill in below (e.g. learning goal, custom features, licensing, control, no suitable fit).
+The owner recently learned Go and wants a **project-level, hands-on practice** application. An object store is a good fit: it touches HTTP servers, streaming I/O, crypto (SigV4), embedded databases, crash safety, concurrency and later distributed consensus.
 
-> Reason: _TO BE FILLED_
+> Reason (owner, 2026-12-03): learning Go by building a real project.
 
 ## Consequences
 - Much more work: a single node is weeks to months; production-grade durability, security and performance take far longer. See [roadmap](../03-roadmap.md).
 - We own every bug, including data-loss and security bugs.
-- We gain full control of design and features.
+- We gain full control of design and features, and the learning is the point: prefer the standard library and hand-written core logic over heavy frameworks, so the practice is real.
 - Mitigation: phased delivery ([0007](0007-phased-delivery.md)) and heavy compatibility testing ([0009](0009-compat-testing.md)).
 
 ## Revisit when
-- Phase 6 (cluster durability) proves too costly or risky. A hybrid is possible: keep our API layer and use another system underneath, or migrate to SeaweedFS/Garage.
-- The reason above no longer applies.
+- Omy is ever meant for real production data rather than learning. Then re-evaluate adopting SeaweedFS/Garage or a hybrid (our API layer over another store).
+- Phase 6 (cluster durability) proves too costly or risky.

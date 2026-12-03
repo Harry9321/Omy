@@ -10,7 +10,7 @@ History: the project was first planned in Python ([archived plan](archive/python
 ## Why
 - We need S3-style object storage that runs entirely inside our own infrastructure; nothing goes to a public cloud.
 - The decision to **build from scratch** was made by the project owner. Ready-made options exist (SeaweedFS, MinIO, Garage, Ceph RGW, RustFS) and were considered; see [decision 0001](decisions/0001-build-from-scratch.md).
-- **Open item:** the owner's specific reason for rejecting existing options (control, learning, licensing, custom features, other) is not yet recorded. Fill it into decision 0001.
+- **Main goal: learning.** The owner built Omy to practise Go on a real, project-sized application ([0001](decisions/0001-build-from-scratch.md)). It is not meant to replace production stores.
 
 ## When
 Estimates assume 1-2 engineers and are rough. Details in [03-roadmap.md](03-roadmap.md).

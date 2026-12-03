@@ -2,6 +2,8 @@
 Newest first. One line per notable change, with the reason when it is not obvious.
 
 ## 2026-12-03
+- Supported-operations list reviewed: added CopyObject (Phase 3), split Range/conditional GET into Phase 3, added common error codes incl. NotImplemented for unlisted operations.
+- Recorded the owner's reason for building from scratch: learning Go through a real project (ADR 0001, 0010, overview).
 - Project named **Omy** ([0016](decisions/0016-project-name-omy.md)): module `github.com/Harry9321/Omy`, binary `omy`, CLI `omyctl`; renamed from `s3store`/`s3ctl`. Git repo initialised.
 - Decisions: CI on GitHub Actions; compat test clients are aws-cli and boto3 only (rclone and Ceph s3-tests dropped for now). Added CLAUDE.md with project rules (no AI co-author). Local git identity set.
 - Phase 0 code: `go mod init s3store`, YAML config loader with tests, `/healthz` server, `cmd/s3store` entrypoint, Makefile, `.golangci.yml`, GitHub Actions CI, `.gitignore`, `configs/example.yaml`.
