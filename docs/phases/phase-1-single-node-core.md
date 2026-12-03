@@ -1,5 +1,5 @@
 # Phase 1: Single-node core
-**Status:** code complete, awaiting CI and owner sign-off (started 2026-12-03)
+**Status:** done (2026-12-03, CI green)
 
 ## Goal
 `aws s3 mb/cp/ls/rm` work against Omy on one node, with auth off.

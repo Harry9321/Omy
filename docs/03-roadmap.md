@@ -1,6 +1,6 @@
 # Roadmap
 
-**Current phase: 1 (Single-node core), code complete, awaiting CI. Phase 0 done 2026-12-03.** Update this line as work advances.
+**Current phase: 2 (Auth and security), starts next. Phase 1 done 2026-12-03. Phase 0 done 2026-12-03.** Update this line as work advances.
 
 Estimates are rough, for 1-2 engineers. Per-phase detail goes in [phases/](phases/README.md).
 Revised 2026-12-02 after comparing with the archived [Python plan](archive/python-plan.md) ([0010](decisions/0010-switch-python-to-go.md)).
