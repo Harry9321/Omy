@@ -2,6 +2,7 @@
 Newest first. One line per notable change, with the reason when it is not obvious.
 
 ## 2026-12-03
+- Duplicate-bucket detection now uses the driver's typed error code instead of matching text. ADR 0003 updated: the metadata interface is defined by the API layer when handlers land.
 - ADR 0018: `modernc.org/sqlite`. Added `internal/metadata` with the schema and bucket operations, with tests.
 - **Phase 0 complete.** ADR 0017: XML for the S3 API. Phase 1 started.
 - Supported-operations list reviewed: added CopyObject (Phase 3), split Range/conditional GET into Phase 3, added common error codes incl. NotImplemented for unlisted operations.

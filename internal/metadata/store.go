@@ -5,10 +5,10 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"strings"
 	"time"
 
-	_ "modernc.org/sqlite" // registers the "sqlite" driver
+	"modernc.org/sqlite" // registers the "sqlite" driver
+	sqlite3 "modernc.org/sqlite/lib"
 )
 
 var (
@@ -17,7 +17,8 @@ var (
 	ErrBucketNotEmpty = errors.New("bucket not empty")
 )
 
-// shortcut: concrete type, no interface yet; extract one when the cluster layer (Phase 5) needs it.
+// Store is the SQLite-backed metadata store. The API layer will depend on an interface it defines
+// itself (ADR 0003 update); Store just has to satisfy it.
 type Store struct{ db *sql.DB }
 
 type Bucket struct {
@@ -126,7 +127,11 @@ func (s *Store) DeleteBucket(name string) error {
 	return tx.Commit()
 }
 
-// isUnique reports a PRIMARY KEY/UNIQUE violation without importing driver internals.
+// isUnique reports a PRIMARY KEY or UNIQUE violation using the driver's typed error code.
 func isUnique(err error) bool {
-	return err != nil && (strings.Contains(err.Error(), "UNIQUE constraint failed"))
+	var e *sqlite.Error
+	if !errors.As(err, &e) {
+		return false
+	}
+	return e.Code() == sqlite3.SQLITE_CONSTRAINT_PRIMARYKEY || e.Code() == sqlite3.SQLITE_CONSTRAINT_UNIQUE
 }

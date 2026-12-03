@@ -18,6 +18,7 @@ SQLite for Phase 1. bbolt remains an acceptable alternative if SQLite performanc
 Transactions and SQL make correctness and debugging easier early, when getting S3 behavior right matters more than raw speed. Keeping metadata behind an interface in `internal/metadata` makes swapping later cheap.
 
 ## Consequences
+- Update 2026-12-03: the interface is **defined by its consumer** (the API layer, with the methods handlers need) when handlers are written in Phase 1; `metadata.Store` stays a concrete SQLite type that satisfies it. The seam exists for the cluster phase (the API proposes ops to Raft instead of writing directly) and for handler tests, not for swapping databases. Small objects always live in SQLite ([0013](0013-small-objects-inline-in-sqlite.md)); that is about where bytes go, not about this interface.
 - Choose a SQLite driver deliberately (pure-Go vs cgo affects cross-compilation and air-gapped builds). Record that choice when made.
 - Single-writer limits throughput on one node.
 - In the cluster phase metadata must be replicated, so this store will likely be replaced or wrapped (see [0008](0008-cluster-design-deferred.md)).
